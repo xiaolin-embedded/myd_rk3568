@@ -58,19 +58,28 @@ cat .repo/manifest.xml
 
 `http.version=HTTP/1.1` 用于规避 GnuTLS `recv error -110`，建议保留。
 
-**clone 后、编译前必须先补全交叉工具链**（约 380MB，一次性）：
+**clone 后、编译前必须先补全编译必需的二进制**（约 400MB，一次性）：
 
 ```bash
-./restore-toolchain.sh
+./restore-binaries.sh
 ```
 
-主线仓库的 `.gitignore` 排除了 `*.so`/`*.a`，clone 出来的 `prebuilts/` 工具链
-缺 sysroot 库和 LTO 插件，直接编译会在 U-Boot 阶段报
-`liblto_plugin.so not found`。该脚本从两个完整的工具链子仓库取回并补全，
-重复执行安全。补全后验证：
+主线仓库的 `.gitignore` 排除了 `*.so`/`*.a`/`*.elf` 等二进制，clone 出来的
+SDK 缺两类文件，直接编译会报下面两种错，该脚本一次性从对应子仓库取回补全，
+重复执行安全：
+
+- `prebuilts/` 交叉工具链缺 sysroot 库和 LTO 插件 → U-Boot 阶段报
+  `liblto_plugin.so not found`
+- `rkbin/` 固件缺 BL31/BL32/DDR 的 `.elf`/`.bin` → U-Boot 打包阶段报
+  `cp: cannot stat '.../rkbin/bin/rk35/rk3568_bl31_v1.44.elf'`
+
+> `restore-toolchain.sh` 是旧名字，现已软链到 `restore-binaries.sh`，两者等价。
+
+补全后验证：
 
 ```bash
 ls -l prebuilts/gcc/linux-x86/aarch64/gcc-arm-10.3-2021.07-x86_64-aarch64-none-linux-gnu/libexec/gcc/aarch64-none-linux-gnu/10.3.1/liblto_plugin.so
+ls -l rkbin/bin/rk35/rk3568_bl31_v1.44.elf
 ```
 
 **只有在你想单独研究/分享某个子项目时**，才按需拉取独立子仓库（含 Git LFS，
@@ -171,6 +180,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy git push origin ma
 | python 相关报错 | 没找到 python2 | 确认 `python2 --version` 可用，PATH 已导出 |
 | clone 的子仓库里是大文件 pointer | 没装 git-lfs | `sudo apt install git-lfs && git lfs install && git lfs pull` |
 | `cd: .../device/rockchip/.chip: No such file` 或 `No available defconfigs` | 旧 clone 缺少 `.chip` 软链接 | 仓库已修复；若用旧 clone，执行 `ln -rsn device/rockchip/.chips/rk3566_rk3568 device/rockchip/.chip`，或重新 clone |
-| `'-fuse-linker-plugin', but liblto_plugin.so not found` | clone 的交叉工具链缺 `.so`/`.a` | 编译前先跑 `./restore-toolchain.sh` 补全工具链 |
+| `'-fuse-linker-plugin', but liblto_plugin.so not found` | clone 的交叉工具链缺 `.so`/`.a` | 编译前先跑 `./restore-binaries.sh` 补全 |
+| `cp: cannot stat '.../rkbin/bin/rk35/rk3568_bl31_v1.44.elf'` | clone 的 rkbin 缺 `.elf` 固件 | 编译前先跑 `./restore-binaries.sh` 补全（含 rkbin） |
 
 更多仓库结构细节见 `REPO-GUIDE.md`。
