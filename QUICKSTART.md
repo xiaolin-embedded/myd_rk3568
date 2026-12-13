@@ -58,6 +58,21 @@ cat .repo/manifest.xml
 
 `http.version=HTTP/1.1` 用于规避 GnuTLS `recv error -110`，建议保留。
 
+**clone 后、编译前必须先补全交叉工具链**（约 380MB，一次性）：
+
+```bash
+./restore-toolchain.sh
+```
+
+主线仓库的 `.gitignore` 排除了 `*.so`/`*.a`，clone 出来的 `prebuilts/` 工具链
+缺 sysroot 库和 LTO 插件，直接编译会在 U-Boot 阶段报
+`liblto_plugin.so not found`。该脚本从两个完整的工具链子仓库取回并补全，
+重复执行安全。补全后验证：
+
+```bash
+ls -l prebuilts/gcc/linux-x86/aarch64/gcc-arm-10.3-2021.07-x86_64-aarch64-none-linux-gnu/libexec/gcc/aarch64-none-linux-gnu/10.3.1/liblto_plugin.so
+```
+
 **只有在你想单独研究/分享某个子项目时**，才按需拉取独立子仓库（含 Git LFS，
 需先 `sudo apt install git-lfs && git lfs install`）：
 
@@ -156,5 +171,6 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy git push origin ma
 | python 相关报错 | 没找到 python2 | 确认 `python2 --version` 可用，PATH 已导出 |
 | clone 的子仓库里是大文件 pointer | 没装 git-lfs | `sudo apt install git-lfs && git lfs install && git lfs pull` |
 | `cd: .../device/rockchip/.chip: No such file` 或 `No available defconfigs` | 旧 clone 缺少 `.chip` 软链接 | 仓库已修复；若用旧 clone，执行 `ln -rsn device/rockchip/.chips/rk3566_rk3568 device/rockchip/.chip`，或重新 clone |
+| `'-fuse-linker-plugin', but liblto_plugin.so not found` | clone 的交叉工具链缺 `.so`/`.a` | 编译前先跑 `./restore-toolchain.sh` 补全工具链 |
 
 更多仓库结构细节见 `REPO-GUIDE.md`。

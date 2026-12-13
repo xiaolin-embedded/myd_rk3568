@@ -95,4 +95,8 @@ __pycache__/
 #    它们记录了 SDK 版本与全部子项目 revision，是还原 SDK 的关键。
 # 4. 要恢复完整 repo 多仓库管理，用入库的 manifest 执行 repo sync；
 #    manifest 里的 remote fetch 是 ../../（本地镜像），换机器需先改为可达地址。
+# 5. prebuilts/ 交叉工具链的 .so/.a（sysroot、LTO 插件）被上面规则忽略，
+#    主线 clone 后工具链不完整、无法直接编译。运行 ./restore-toolchain.sh
+#    可从对应的两个工具链子仓库补全（子仓库已完整保存这些二进制）。
 # ============================================================
+
