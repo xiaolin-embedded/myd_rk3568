@@ -89,5 +89,10 @@ __pycache__/
 #    恢复 repo 管理：把 .git.repo-link 改回 .git 即可。
 # 2. 被上面规则排除的二进制文件不在版本控制内，
 #    如需纳入请单独 git add -f <file>（注意 GitHub 单文件 100MB 上限）。
-# 3. .repo/ 不入库；要恢复完整 SDK 仍需原始 .repo 或用 manifest 重新 repo sync。
+# 3. .repo/ 的对象包/项目元数据不入库（约 20G）；但 manifest 文本已用
+#    git add -f 强制纳入（.repo/manifest.xml、.repo/manifests/*.xml、
+#    .repo/manifests/RK3566_RK3568_Linux6.1_SDK_Note.md、project.list），
+#    它们记录了 SDK 版本与全部子项目 revision，是还原 SDK 的关键。
+# 4. 要恢复完整 repo 多仓库管理，用入库的 manifest 执行 repo sync；
+#    manifest 里的 remote fetch 是 ../../（本地镜像），换机器需先改为可达地址。
 # ============================================================

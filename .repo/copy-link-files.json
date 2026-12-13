@@ -1,0 +1,1 @@
+{"linkfile": ["envsetup.sh", "build.sh", "Makefile", "rkflash.sh", "Copyright_Statement.md", "docs/cn/RK3566_RK3568/Rockchip_Developer_Guide_Linux_Software_CN.pdf", "docs/en/RK3566_RK3568/Rockchip_Developer_Guide_Linux_Software_EN.pdf", "kernel", "yocto/scripts", "yocto/bitbake", "yocto/meta-poky", "yocto/.templateconf", "yocto/oe-init-build-env"], "copyfile": []}
