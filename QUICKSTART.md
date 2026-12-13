@@ -155,5 +155,6 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy git push origin ma
 | 代理 502 | github.com 走代理失败 | 命令前加 `env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy` |
 | python 相关报错 | 没找到 python2 | 确认 `python2 --version` 可用，PATH 已导出 |
 | clone 的子仓库里是大文件 pointer | 没装 git-lfs | `sudo apt install git-lfs && git lfs install && git lfs pull` |
+| `cd: .../device/rockchip/.chip: No such file` 或 `No available defconfigs` | 旧 clone 缺少 `.chip` 软链接 | 仓库已修复；若用旧 clone，执行 `ln -rsn device/rockchip/.chips/rk3566_rk3568 device/rockchip/.chip`，或重新 clone |
 
 更多仓库结构细节见 `REPO-GUIDE.md`。
