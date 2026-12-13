@@ -38,10 +38,13 @@ GitHub 账号 `xiaolin-embedded` 下共 52 个相关仓库：
   镜像路径 `../../`，没有公开上游；转 submodule 需为每个子仓库建立远端并推送完整历史
   （其中数个仓库历史含 >100MB 文件，GitHub 会拒收）。因此主线仓库采用平铺快照，
   另外把 51 个子项目源码以单 commit 快照形式存到独立仓库。
-- **大文件**当前用 `.gitignore` 排除。若某个大文件后续确实要纳入，用
-  `git lfs track "*.xxx"` 后重新 `git add`（注意流量与仓库配额）。
-- 已知例外：`external/camera_engine_rkaiq` 与 `tools` 仓库中各有 >100MB 文件被剔除，
-  未进入对应子仓库；主线仓库同样忽略这类大二进制。
+- **大文件**主线仓库用 `.gitignore` 排除（厂商发布物，非源码）。但以下 3 个原始
+  大二进制已用 **Git LFS** 纳入对应子仓库，已完整保存，无遗漏：
+  - `tools`: `linux/PinDebug/pin_debug_tool_v1.11_for_linux.tar`（170MB）
+  - `external/camera_engine_rkaiq`: 两个 `libgenMeshLib.a`（108MB + 100MB）
+  - 这三个文件在子仓库中是 LFS pointer，clone 时由 git-lfs 自动下载真实内容。
+- 子仓库 `.gitattributes` 已配置精确路径的 LFS 规则；其余 <100MB 的二进制
+  （如 tools 里 79M/58M/57M/52M 的压缩包）以普通 Git 对象存储，不占 LFS 配额。
 
 ## 三、clone 之后的操作
 

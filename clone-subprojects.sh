@@ -10,6 +10,10 @@
 #   ./clone-subprojects.sh [目标目录]              # 默认 ./subprojects，拉取全部 51 个
 #   KEEP_PROXY=1 ./clone-subprojects.sh            # 保留系统代理（默认去掉代理，
 #                                                  # 因为 github.com 走代理常返回 502）
+#
+# 依赖：tools 与 external/camera_engine_rkaiq 两个子仓库含 Git LFS 大文件，
+#       克隆时需先安装 git-lfs（apt install git-lfs && git lfs install），
+#       否则这两个仓库里会留下 LFS pointer 而非真实文件。
 #   ./clone-subprojects.sh ./subprojects app/rkadk # 只拉取指定子项目
 #   ./clone-subprojects.sh ./subprojects kernel-6.1 u-boot
 set -e
