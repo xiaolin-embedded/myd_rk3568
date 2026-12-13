@@ -1,0 +1,12 @@
+[connection]
+id=end0:1
+type=ethernet
+interface-name=end0
+autoconnect=true
+
+[ipv4]
+method=auto
+
+[ipv4-address1]
+method=manual
+address=192.168.0.10/24

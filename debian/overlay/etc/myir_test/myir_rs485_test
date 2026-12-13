@@ -1,0 +1,36 @@
+#!/bin/sh
+echo "rs485-1 ttyS0 gpio14"
+echo "rs485-2 ttyS0 gpio21"
+
+echo "please connect A1-A2 B1-B2 G1-G2 for test"
+
+rs485_1_recv_rs485_2_send()
+{
+	echo "rs485-1 ttyS0 recv   and rs485-1 ttyS9 send"
+
+	killall rs485_read
+	killall rs485_write
+	sleep 1
+	rs485_read -d /dev/ttyS0 -b 9600 -e 1 &
+	rs485_write -d /dev/ttyS9 -b 9600 -e 1 &
+	sleep 5
+	killall rs485_read
+	killall rs485_write
+}
+
+
+rs485_1_send_rs485_2_recv()
+{
+	echo "rs485-1 ttyS0 send   and rs485-1 ttyS9 recv"
+	killall rs485_read
+	killall rs485_write
+	sleep 1
+	rs485_read -d /dev/ttyS9 -b 9600 -e 1 &
+	rs485_write -d /dev/ttyS0 -b 9600 -e 1 &
+	sleep 5
+	killall rs485_read
+	killall rs485_write
+}
+
+rs485_1_recv_rs485_2_send
+rs485_1_send_rs485_2_recv

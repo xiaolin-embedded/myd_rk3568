@@ -1,0 +1,34 @@
+#!/bin/sh
+echo "can0 can1"
+
+echo "please connect H1-H2 L1-L2 G1-G2 for test" 
+prepare_env()
+{
+	ip link set can0 down
+	ip link set can0 up type can bitrate 500000
+
+	ip link set can1 down
+	ip link set can1 up type can bitrate 500000
+
+
+}
+can0_send_can1_recv()
+{
+	killall candump
+	candump can1 -L &
+	echo "can0 send 5A1#11.2233.44556677.88"
+	cansend can0 5A1#11.2233.44556677.88
+}
+
+
+can0_recv_can1_send()
+{
+	killall candump
+	candump can0 -L &
+	echo "can1 send 1F334455#1122334455667788_B"
+	cansend can1 1F334455#1122334455667788_B
+}
+
+prepare_env
+can0_send_can1_recv
+can0_recv_can1_send

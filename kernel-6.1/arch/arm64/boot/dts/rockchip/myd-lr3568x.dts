@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2020 Rockchip Electronics Co., Ltd.
+ *
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+#include <dt-bindings/display/media-bus-format.h>
+#include <dt-bindings/display/rockchip_vop.h>
+
+
+#include "myd-lr3568x-base.dtsi"		//hdmi + edp + lvds
+//#include "myd-lr3568x-mipi101c.dtsi"		//disable edp and enable dsi1
+
+#include "myd-lr3568x-camera.dtsi"		// ov13855 / ov5640 /ov5645
+//#include "myd-lr3568x-n4.dtsi"		// n4 module
+
+#include "myd-lr3568x.dtsi"
+
+
+/ {
+	model = "MYIR MYD-LR3568X Board";
+	compatible = "myir,myd-lr3568x", "rockchip,rk3568";
+};
+
+&vp0 {
+	cursor-win-id = <ROCKCHIP_VOP2_CLUSTER0>;
+};
+
+&vp1 {
+	cursor-win-id = <ROCKCHIP_VOP2_CLUSTER1>;
+};

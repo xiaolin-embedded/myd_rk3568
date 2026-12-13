@@ -1,0 +1,5 @@
+config BR2_PACKAGE_QUECTEL_CM
+    bool "quectel-cm"
+    help
+      This is the package for quectel CM.
+      https://github.com/coin-haha/quectel-cm/tree/V1.6.4

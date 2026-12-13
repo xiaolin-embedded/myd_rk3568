@@ -1,0 +1,14 @@
+#!/bin/sh
+echo "rs232 ttyS5"
+
+echo "please connect tx1-rx1 for test"
+
+rs232_send_and_recv()
+{
+	echo "rs232 send and recv"
+
+	sleep 1
+	rs232_test -d /dev/ttyS5 -b 115200 -w myir_rs232test_ttyS6_baudrate_115200
+}
+
+rs232_send_and_recv

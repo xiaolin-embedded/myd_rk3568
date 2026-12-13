@@ -1,0 +1,7 @@
+/dev/ttyUSB2
+115200
+lock
+noauth
+connect "/usr/sbin/chat -v -f /etc/chatscripts/provider"
+defaultroute
+usepeerdns

@@ -1,0 +1,9 @@
+RK_UBOOT_CFG="myd_lr3568x"
+RK_BUILDROOT_BASE_CFG="rk3568_myir_core"
+RK_ROOTFS_HOSTNAME_CUSTOM=y
+RK_ROOTFS_HOSTNAME="myd-lr3568x"
+RK_KERNEL_CFG="myd_lr3568x_defconfig"
+RK_KERNEL_DTS_NAME="myd-lr3568x"
+RK_PARAMETER="parameter-buildroot-fit.txt"
+RK_USE_FIT_IMG=y
+RK_NETWORK_CHECK=n

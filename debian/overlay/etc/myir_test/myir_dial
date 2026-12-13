@@ -1,0 +1,22 @@
+#! /bin/bash
+
+set -e
+
+# /etc/myir_test/myir_dial: start stop quectel-CM dial
+
+test -x /usr/sbin/quectel-CM || exit 0
+
+
+case "$1" in
+  start)
+	/usr/sbin/quectel-CM > /dev/null &
+	;;
+  stop)
+	killall quectel-CM
+	;;
+  *)
+	echo "Usage: /etc/myir_test/myir_dial {start|stop}" || true
+	exit 1
+esac
+
+exit 0

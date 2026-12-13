@@ -1,0 +1,11 @@
+[Unit]
+Description=MYIR StartUp Service
+After=NetworkManager.service
+
+[Service]
+ExecStart=/usr/bin/autorun.sh start
+ExecStop=/usr/bin/autorun.sh stop
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
